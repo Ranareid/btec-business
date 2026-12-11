@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>BTEC Business</title>
+<meta name="claude:search" content="A phone-first course hub for BTEC International Level 3 Business students. Students choose a unit tile, see this week's lessons and the next deadline, check assignments, revise key words and command words, and track their progress on the grading criteria. Navy header with gold details and a light or dark theme; works like an installable school app.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d2f57">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm school handbook, friendly for 16-18 year olds, department-uniform.
+   IDEA: a student planner / course binder with tabbed sections.
+   PICTURE: the tile grid of units is the working thing itself.
+   COLOUR and TYPE: navy #1d2f57 header, gold accents, beige paper; Libre Baskerville title, Figtree text.
+   LAYOUT: single phone column, 2-column tiles, max 760px. */
+:root{color-scheme:light dark;--navy:#1d2f57;--gold:#c9a24a;--bg:light-dark(#f6f1e7,#10172a);--card:light-dark(#ffffff,#1a2440);--ink:light-dark(#17213a,#eef1f8);--mute:light-dark(#5b6477,#a9b2c6);--line:light-dark(#e4dccb,#2b3658);--red:light-dark(#c0261d,#ff6b61);--soft:light-dark(#efe7d6,#22304f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--navy);color:#fff;padding:18px 0 22px}
+header .wrap{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start}
+.kicker{color:var(--gold);font-size:13px;font-weight:800;letter-spacing:.08em}
+h1{font:700 clamp(30px,8vw,42px)/1.05 "Libre Baskerville",Georgia,serif;margin:4px 0 6px}
+h1 a{text-decoration:none}
+.who{font-size:15px;opacity:.9}.who::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold);margin-right:8px}
+.iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font-size:20px;cursor:pointer}
+.pill{margin:-14px auto 0;position:relative;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 18px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;box-shadow:0 4px 14px #0000001a;font-size:15px;max-width:728px}
+.pill b{white-space:nowrap}.pill .lk{font-weight:800;text-decoration:none;color:var(--navy)}
+:root[data-theme=dark] .pill .lk{color:var(--gold)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pill .lk{color:var(--gold)}}
+.count{color:var(--red);font-weight:800;margin-left:auto}
+</style>
+<header><div class="wrap">
+  <div>
+    <div class="kicker">BTEC INTERNATIONAL L3 · BUSINESS</div>
+    <h1><a href="#home">BTEC Business</a></h1>
+    <div class="who" id="who"></div>
+  </div>
+  <button class="iconbtn" id="themeBtn" aria-label="Switch dark mode">🌙</button>
+</div></header>
+<div class="wrap"><div class="pill" id="pill"><b>This week:</b> <span id="pillWeek">Loading…</span> <a class="lk" href="#lessons">Lessons ›</a> <span class="count" id="countdown"></span></div></div>
+
+<style>
+main{padding:22px 0 60px}
+h2{font:700 26px/1.15 "Libre Baskerville",Georgia,serif;margin:6px 0 6px}
+h3{font-size:19px;margin:22px 0 8px}
+.lead{color:var(--mute);margin:0 0 14px}
+.back{display:inline-block;margin:0 0 10px;text-decoration:none;font-weight:600;color:var(--mute);padding:8px 0}
+.search{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{aspect-ratio:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 2px 8px #00000010;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
+.tile .num{font:700 30px/1 "Libre Baskerville",Georgia,serif;color:var(--navy)}
+:root[data-theme=dark] .tile .num{color:var(--gold)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tile .num{color:var(--gold)}}
+.tile .t{font-weight:800;font-size:16px;line-height:1.25;margin-top:8px}
+.tile .tag{margin-top:auto;font-size:13px;color:var(--mute)}
+.tile.soon{opacity:.72}.tile.soon .tag::after{content:" · Coming soon";font-weight:700}
+.tile.sec{background:var(--navy);color:#fff;border-color:var(--navy)}.tile.sec .num{color:var(--gold);font-size:26px}.tile.sec .tag{color:#ffffffc0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.badge{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--soft)}
+.badge.psa{background:var(--gold);color:#1d2f57}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:16px;color:var(--mute);margin:10px 0}
+.src{font-size:13px;color:var(--mute)}
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lesson{display:flex;gap:12px;align-items:flex-start}
+.lesson .n{flex:none;width:52px;text-align:center;background:var(--soft);border-radius:12px;padding:6px 0;font-weight:800;font-size:13px;line-height:1.2}
+.lesson .n b{display:block;font-size:20px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.scroll{overflow-x:auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg button{flex:1;min-height:40px;border:0;background:var(--card);color:var(--ink);font-size:14px;cursor:pointer;padding:0 8px}
+.seg button.on{background:var(--navy);color:#fff;font-weight:700}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+dl.cw dt{font-weight:800;margin-top:12px}dl.cw dd{margin:2px 0 0}
+.kw.hide .def{filter:blur(6px);cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<main class="wrap" id="app"></main>
+
+<style>
+#viewer{position:fixed;inset:0;background:#0b1020f2;z-index:50;display:none;flex-direction:column;color:#fff}
+#viewer.open{display:flex}
+#viewer .top{display:flex;gap:8px;align-items:center;padding:10px 12px}
+#viewer .top b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#viewer .vbtn{min-width:44px;height:44px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;cursor:pointer;padding:0 12px}
+#track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
+#track figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;align-items:center;justify-content:center;padding:8px}
+#track img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:6px}
+#vcount{text-align:center;padding:8px;font-size:14px}
+@media print{body>*:not(#viewer){display:none!important}#viewer{position:static;background:#fff;display:block}#viewer .top,#vcount{display:none}#track{display:block;overflow:visible}#track figure{page-break-after:always;height:auto}#track img{max-height:none;width:100%}}
+</style>
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Slide viewer">
+  <div class="top"><button class="vbtn" id="vClose" aria-label="Close">✕</button><b id="vTitle"></b><button class="vbtn" id="vPrint">Print</button></div>
+  <div id="track"></div>
+  <div class="row" style="justify-content:center;padding:6px"><button class="vbtn" id="vPrev">‹ Previous</button><span id="vcount"></span><button class="vbtn" id="vNext">Next ›</button></div>
+</div>
+
+<script>
+{
+/* ================= SETTINGS (edit here) ================= */
+const CONFIG = {
+  teacher: "Ms Reid",
+  course: "BTEC International Level 3 Business",
+  groups: "Year 12 Diploma · Year 13 Subsidiary Diploma · Year 13 Extended Diploma",
+  lessonsPerWeek: 3,
+  terms: [] // e.g. {name:"Term 2", start:"2027-01-05", end:"2027-03-26", breaks:[["2027-02-15","2027-02-19"]]}
+};
+const SHOW = [2,3,5,7,9,17,18,21,30]; // unit tiles on the home page
+
+/* All units: [number, title, guided learning hours, assessment, note] */
+const UNITS = [
+ [1,"Exploring Business",90,"I","Mandatory for all sizes"],
+ [2,"Research and Plan a Marketing Campaign",90,"PSA","Mandatory for all sizes"],
+ [3,"Business Finance",90,"I","Mandatory from Foundation Diploma"],
+ [4,"Managing an Event",90,"I","Mandatory for Diploma and Extended Diploma"],
+ [5,"International Business",60,"I",""],
+ [6,"Principles of Management",60,"PSA","Mandatory for Extended Diploma"],
+ [7,"Business Decision Making",120,"PSA","Mandatory from Foundation Diploma"],
+ [8,"Human Resources",60,"I",""],[9,"Team Building in Business",60,"I",""],
+ [10,"Recording Financial Transactions",60,"I",""],[11,"Financial Statements for Public Limited Companies",60,"I",""],
+ [12,"Financial Statements for Specific Businesses",60,"I",""],[13,"Cost and Management Accounting",60,"I",""],
+ [14,"Investigating Customer Service",60,"I",""],[15,"Investigating Retail Business",60,"I",""],
+ [16,"Visual Merchandising",60,"I",""],[17,"Digital Marketing",60,"I",""],[18,"Creative Promotion",60,"I",""],
+ [19,"Pitching for a New Business",60,"I",""],[20,"Business Ethics",60,"I",""],[21,"Training and Development",60,"I",""],
+ [22,"Market Research",60,"I",""],[23,"Work Experience in Business",60,"I",""],[24,"Branding",60,"I",""],
+ [25,"Relationship Marketing",60,"I",""],[26,"Procurement Processes in Business",60,"I",""],[27,"International Logistics",60,"I",""],
+ [28,"Sales Techniques and Processes",60,"I",""],[29,"Health and Safety in the Workplace",60,"I",""],[30,"Career Planning",60,"I",""],
+ [31,"Effective Project Management",60,"I",""],[32,"Business and Environmental Sustainability",60,"I",""],
+ [40,"The English Legal System (UK)",60,"I",""],[41,"UK Employment Law",60,"I",""],
+ [42,"Aspects of UK Civil Liability Affecting Business",60,"I",""],[43,"Aspects of UK Criminal Law Impacting on Business and Individuals",60,"I",""]
+].map(([n,title,glh,type,note])=>({n,title,glh,type,note}));
+
+/* Built units go here, one chat at a time. Shape:
+ BUILT[17] = { aims:[{id:"A", title:"...", lessons:[lesson numbers]}],
+   criteria:[{code:"A.P1", grade:"P", aim:"A", text:"plain student wording"}],
+   keywords:[{w:"...", d:"...", src:"Ms Reid"}], src:"..." } */
+const BUILT = {};
+
+/* Scheme of work: {unit, n, title, date:"YYYY-MM-DD" (optional), aim, slides:"files/u17-l1.json", worksheet:"...json", wsLabel, homework:"text", src:"Ms Reid"} */
+const LESSONS = [];
+
+/* Assignments: {unit, name, out:"YYYY-MM-DD", due:"YYYY-MM-DD", aims:"A, B", criteria:"A.P1, A.P2, A.M1, A.D1", src:"Pearson Authorised Assignment Brief"} */
+const ASSIGNMENTS = [];
+
+/* ---------- UNIT 17 DIGITAL MARKETING ---------- */
+BUILT[17] = {
+  src: "Lessons, slides, worksheets and templates: Ms Reid. Criteria wording: plain-English version of Pearson's criteria.",
+  aims: [
+    {id:"A", title:"Examine the role of digital marketing within the broader marketing mix"},
+    {id:"B", title:"Investigate the effectiveness of existing digital marketing campaigns"},
+    {id:"C", title:"Develop a digital marketing campaign for a selected product or brand"}
+  ],
+  resources: [
+    {aim:"A", label:"Assignment 1 template (Learning aims A and B)", file:"files/u17-t1.json"},
+    {aim:"C", label:"Assignment 2 campaign plan template", file:"files/u17-t2-plan.json"},
+    {aim:"C", label:"Assignment 2 campaign presentation template", file:"files/u17-t2-pres.json"},
+    {aim:"C", label:"Assignment 2 campaign review template", file:"files/u17-t2-review.json"},
+    {aim:"C", label:"Assignment 2 peer feedback questionnaire", file:"files/u17-t2-peer.json"}
+  ],
+  critNote: "Learning aims A and B criteria will be added soon.",
+  criteria: [
+    {code:"C.P6", grade:"P", aim:"C", text:"Plan an outline digital marketing campaign that builds brand loyalty for a new or existing product or brand."},
+    {code:"C.M3", grade:"M", aim:"C", text:"Plan a detailed digital campaign and show how it fits with the wider marketing mix (7Ps) and promotional mix."},
+    {code:"C.D3", grade:"D", aim:"C", text:"Plan a creative digital campaign, justify your key decisions, and suggest improvements that would build more brand loyalty."}
+  ],
+  keywords: [
+   ["Digital marketing","Using digital technology (websites, apps, social media, email) to promote a business and reach customers."],
+   ["Marketing mix (7Ps)","Product, Price, Place, Promotion, People, Process and Physical environment: the decisions a business makes to market its product."],
+   ["Promotional mix","The different ways a business communicates with customers: advertising, PR, sales promotion, personal selling and direct marketing."],
+   ["Marketing objective","A target the marketing team wants to reach, such as more sales or more followers."],
+   ["Customer database","Stored information about customers that a business uses to target them with offers."],
+   ["Lead generation","Finding people who might become customers, for example by collecting email addresses."],
+   ["Display advertising","Adverts with images or video shown on websites and apps, such as banners."],
+   ["Banner ad","A rectangular advert shown at the top, bottom or side of a web page."],
+   ["Pop-up","An advert that opens over the page you are looking at."],
+   ["Interstitial ad","A full-screen advert shown between two pages or levels of an app or game."],
+   ["Search engine marketing","Ways a business tries to appear higher in search results, through SEO or paying for adverts."],
+   ["SEO","Search engine optimisation: improving a website's words and content so it ranks higher in search results for free."],
+   ["Sponsored search (PPC)","Paid adverts at the top of search results. The business pays when someone clicks."],
+   ["Organic result","A search result that appears because it matches the search, not because the business paid."],
+   ["Social media marketing","Promoting a brand on platforms such as Instagram, TikTok and YouTube."],
+   ["Email marketing","Sending marketing messages and offers to customers by email."],
+   ["Opt-in","When a customer agrees to receive marketing messages."],
+   ["PDPL","The UAE's Personal Data Protection Law, which controls how businesses collect and use personal data."],
+   ["Call to action","A message telling the customer what to do next, such as 'Shop now' or 'Sign up'."],
+   ["Mobile-first","Designing marketing for smartphones before other devices."],
+   ["Push notification","A short message an app sends to a phone's screen."],
+   ["Content marketing","Creating free, useful content (blogs, videos, guides) to attract customers."],
+   ["Cross-device","When a customer moves between devices, such as phone then laptop, before buying."],
+   ["Multi-screening","Using more than one screen at the same time, such as phone while watching TV."],
+   ["Retargeting","Showing adverts to people who have already visited a website."],
+   ["Customer journey","The steps a customer goes through, from first seeing a brand to buying and coming back."],
+   ["SMART objective","An objective that is Specific, Measurable, Achievable, Realistic and Time-bound."],
+   ["Brand recognition","How easily customers know a brand from its name, logo, colours or slogan."],
+   ["Brand loyalty","When customers keep choosing the same brand again and again."],
+   ["Customer retention","Keeping existing customers so they buy again."],
+   ["Influencer","A person with many online followers who promotes products to them."],
+   ["Compensation model","The way a business pays for a digital advert."],
+   ["CPM","Cost per mille: the business pays for every 1,000 times the advert is shown."],
+   ["CPC","Cost per click: the business pays each time someone clicks the advert."],
+   ["CPE","Cost per engagement: the business pays when someone interacts with the advert, such as a like or share."],
+   ["CPV","Cost per view: the business pays when someone watches the video advert."],
+   ["Impression","One showing of an advert on a screen."],
+   ["Reach","The number of different people who see the marketing."],
+   ["Engagement","How much people interact with marketing: likes, comments, shares and clicks."],
+   ["Conversion","When someone does what the business wanted, such as buying or signing up."],
+   ["Return on investment (ROI)","How much a business gets back compared with what it spent. ROI (%) = (revenue − cost) ÷ cost × 100."],
+   ["KPI","Key performance indicator: a number used to measure success, such as clicks or sales."],
+   ["Banner blindness","When people ignore banner adverts without noticing them."],
+   ["Ad blocking","Software that stops adverts from showing."],
+   ["GDPR","A European law that protects people's personal data."],
+   ["ASA","The Advertising Standards Authority, which makes sure UK adverts are honest and fair."],
+   ["Segmentation","Splitting a market into groups of customers with similar features."],
+   ["Persona","A made-up profile of a typical customer, used to plan marketing."],
+   ["Brand personality","The human characteristics a brand shows, such as fun, caring or bold."],
+   ["PESTLE","Political, Economic, Social, Technological, Legal and Environmental factors outside a business."],
+   ["A/B test","Trying two versions of an advert to see which works better."],
+   ["Click-through rate","The percentage of people who see an advert and click on it."],
+   ["Integration","Making digital marketing work together with the rest of the marketing and promotional mix."]
+  ].map(([w,d])=>({w,d,src:"Written for this hub from Ms Reid's lesson slides"}))
+};
+[
+ ["A","What is digital marketing?"],["A","Small business, big reach: mobile trends and targeting","files/u17-l2-case.json","Case study: Dunsop Grange"],
+ ["A","Turning data into customers: databases and lead generation"],["A","Types of digital advertising"],["A","Search engine marketing"],
+ ["A","Social media and email marketing"],["A","Devices for digital communications (part 1)"],["A","Devices: advantages, links and conclusion (part 2)"],
+ ["B","Digital marketing objectives (B1)"],["B","Digital strategies (B2)"],["B","Compensation models (B3)","files/u17-l11-ws.json","Activity: Match it and pick it"],
+ ["B","Analysing merits and disadvantages (B2)"],["B","Return on investment and judgement (B3)"],["B","Benefits and concerns of online advertising (B4)"],
+ ["C","Launching your campaign and SMART objectives"],["C","Target market and brand personality"],["C","Competitors and PESTLE"],
+ ["C","Resources and digital activities"],["C","Testing and measuring success","files/u17-l19-ws.json","Wall pack"],["C","Marketing and promotional mix"],
+ ["C","Build and rehearse your presentation"],["C","Practice pitch: the awareness campaign challenge"],
+ ["C","Giving constructive feedback","files/u17-l23-ws.json","Peer feedback sheet"],["C","Presentation day"],["C","Reviewing your campaign"]
+].forEach(([aim,title,worksheet,wsLabel],i)=>LESSONS.push({unit:17,n:i+1,aim,title,slides:`files/u17-l${i+1}.json`,worksheet,wsLabel,src:"Ms Reid"}));
+ASSIGNMENTS.push(
+ {unit:17,name:"Assignment 1: Digital marketing and existing campaigns",aims:"A, B",criteria:"Learning aims A and B criteria (to be added)",src:"Ms Reid"},
+ {unit:17,name:"Assignment 2: “Would you like to buy this?” campaign",aims:"C",criteria:"C.P6, C.M3, C.D3",src:"Ms Reid"}
+);
+
+const PSA_HOW = "Pearson writes this task, not your teacher. You complete it in school in set, supervised sessions within Pearson's dates. Your teacher marks it and Pearson checks the marking. You must not take the work home or get help with the answers.";
+
+const COMMAND = [
+ ["Describe","Say what something is like or how it happens. Give clear details. No reasons needed."],
+ ["Explain","Say how or why something happens. Give reasons and link them with 'because' or 'this means that'."],
+ ["Analyse","Break the topic into parts. Show how the parts link and what effect each one has, with evidence."],
+ ["Assess","Weigh up the factors. Say which matter most and why, then reach a judgement."],
+ ["Evaluate","Look at strengths and weaknesses, or good and bad points, using evidence. End with a supported conclusion."],
+ ["Justify","Give clear reasons and evidence to support your choice or conclusion, and say why other options are weaker."]
+];
+
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pd=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const fmt=s=>pd(s).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+const unit=n=>UNITS.find(u=>u.n==n);
+const typeLabel=u=>u.type==="PSA"?"Pearson Set Assignment":"Internal";
+const store={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const weekStart=d=>{const x=new Date(d);const day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);x.setHours(0,0,0,0);return x};
+const inWeek=(l,ws)=>{if(!l.date)return false;const d=pd(l.date),we=new Date(ws);we.setDate(we.getDate()+7);return d>=ws&&d<we};
+const sorted=()=>[...LESSONS].sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")||a.unit-b.unit||a.n-b.n);
+const srcTag=s=>s?`<div class="src">Source: ${esc(s)}</div>`:"";
+
+/* ================= THEME ================= */
+const root=document.documentElement;
+const setTheme=t=>{if(t)root.dataset.theme=t;$("#themeBtn").textContent=root.dataset.theme==="dark"?"☀️":"🌙"};
+setTheme(store.get("btecTheme",null));
+$("#themeBtn").onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;const t=dark?"light":"dark";store.set("btecTheme",t);setTheme(t)};
+
+/* ================= TOP STRIP ================= */
+$("#who").textContent=CONFIG.teacher;
+function strip(){
+  const wk=LESSONS.filter(l=>inWeek(l,weekStart(today())));
+  $("#pillWeek").textContent=wk.length?wk.map(l=>`Unit ${l.unit} Lesson ${l.n}`).join(", "):"no lessons added yet";
+  const next=ASSIGNMENTS.filter(a=>a.due&&pd(a.due)>=today()).sort((a,b)=>a.due.localeCompare(b.due))[0];
+  if(next){const days=Math.round((pd(next.due)-today())/864e5);$("#countdown").textContent=days===0?`Unit ${next.unit} hand-in is today`:`${days} day${days==1?"":"s"} to Unit ${next.unit} hand-in`}
+  else $("#countdown").textContent="";
+}
+
+/* ================= LESSON CARD ================= */
+function lessonCard(l){
+  const u=unit(l.unit);
+  const btns=[l.slides&&`<button class="btn pri" data-view="${esc(l.slides)}" data-title="Unit ${l.unit} Lesson ${l.n} slides">Slides</button>`,
+              l.worksheet&&`<button class="btn" data-view="${esc(l.worksheet)}" data-title="Unit ${l.unit} Lesson ${l.n}: ${esc(l.wsLabel||"Worksheet")}">${esc(l.wsLabel||"Worksheet")}</button>`].filter(Boolean).join("");
+  return `<div class="card lesson"><div class="n">Lesson<b>${esc(l.n)}</b></div><div style="flex:1">
+   <div class="src">Unit ${esc(l.unit)} · ${esc(u?.title)}${l.aim?` · Learning aim ${esc(l.aim)}`:""}</div>
+   <strong>${esc(l.title)}</strong>
+   ${l.homework?`<div><b>Homework:</b> ${esc(l.homework)}</div>`:""}
+   ${btns?`<div class="row" style="margin-top:8px">${btns}</div>`:""}${srcTag(l.src)}</div></div>`;
+}
+const lessonList=(arr,emptyMsg)=>arr.length?arr.map(lessonCard).join(""):`<div class="empty">${emptyMsg}</div>`;
+
+/* ================= PAGES ================= */
+const back=`<a class="back" href="#home">‹ Home</a>`;
+function home(){
+  const tiles=SHOW.map(unit).filter(Boolean).map(u=>{
+    const ready=!!BUILT[u.n];
+    return `<a class="tile${ready?"":" soon"}" href="#unit-${u.n}"><span class="num">${u.n}</span><span class="t">${esc(u.title)}</span><span class="tag">${typeLabel(u)}</span></a>`}).join("");
+  const sec=[["assignments","📅","Assignments and deadlines"],["spec","📘","Specification"],["sow","🗂️","Scheme of work"],["revision","🧠","Revision tools"]]
+    .map(([h,i,t])=>`<a class="tile sec" href="#${h}"><span class="num">${i}</span><span class="t">${t}</span><span class="tag">Open ›</span></a>`).join("");
+  return `<h2>Welcome</h2><p class="lead">Everything for the course in one place. Search, or choose a section.</p>
+   <input class="search" id="q" type="search" placeholder="Search units, lessons, key words…" aria-label="Search">
+   <div id="results"></div><div class="grid" id="tiles">${tiles}${sec}</div>`;
+}
+function unitPage(n){
+  const u=unit(n);if(!u)return back+`<div class="empty">That unit was not found.</div>`;
+  const b=BUILT[n];
+  const head=`${back}<div class="src">Unit ${u.n} · ${u.glh} guided learning hours</div><h2>${esc(u.title)}</h2>
+   <div class="row"><span class="badge${u.type==="PSA"?" psa":""}">${typeLabel(u)}</span>${u.note?`<span class="src">${esc(u.note)}</span>`:""}</div>
+   ${u.type==="PSA"?`<div class="card"><b>How this unit is run</b><br>${PSA_HOW}</div>`:""}`;
+  const asg=ASSIGNMENTS.filter(a=>a.unit==n);
+  const asgHtml=asg.length?`<h3>Assignments</h3>${asg.map(asgCard).join("")}`:"";
+  if(!b) return head+`<div class="empty"><b>Coming soon.</b> Lessons, slides and the grading checklist for this unit will appear here.</div>`+asgHtml;
+  const aims=b.aims.map(a=>{const ls=LESSONS.filter(l=>l.unit==n&&l.aim===a.id).sort((x,y)=>x.n-y.n);
+    const res=(b.resources||[]).filter(r=>r.aim===a.id);
+    return `<details class="card"><summary style="cursor:pointer;min-height:32px"><b>Learning aim ${esc(a.id)}</b> · ${esc(a.title)} <span class="src">(${ls.length} lessons)</span></summary>
+     ${res.length?`<div class="row" style="margin:10px 0">${res.map(r=>`<button class="btn" data-view="${esc(r.file)}" data-title="${esc(r.label)}">${esc(r.label)}</button>`).join("")}</div>`:""}
+     ${lessonList(ls,"No lessons added yet.")}</details>`}).join("");
+  return head+`<h3>Learning aims</h3>${aims}${asgHtml}<h3>What you need for Pass, Merit and Distinction</h3>${b.critNote?`<p class="lead">${esc(b.critNote)}</p>`:""}<div id="prog"></div>${srcTag(b.src)}`;
+}
+function progress(n){
+  const b=BUILT[n],el=$("#prog");if(!b||!el)return;
+  const p=store.get("btecProgress",{}),mine=p[n]||{};
+  const lab=["Not yet","Nearly","Got it"];
+  const got=b.criteria.filter(c=>mine[c.code]===2).length,near=b.criteria.filter(c=>mine[c.code]===1).length;
+  el.innerHTML=`<div class="card"><b>${got} of ${b.criteria.length} criteria: Got it</b> · ${near} nearly<div class="bar" style="margin-top:8px"><i style="width:${b.criteria.length?got/b.criteria.length*100:0}%"></i></div><div class="src">Saved on this device only.</div></div>`+
+   ["P","M","D"].map(g=>{const cs=b.criteria.filter(c=>c.grade===g);if(!cs.length)return"";
+    return `<h3>${{P:"Pass",M:"Merit",D:"Distinction"}[g]}</h3>`+cs.map(c=>`<div class="card"><b>${esc(c.code)}</b> ${esc(c.text)}
+     <div class="seg" style="margin-top:8px">${lab.map((t,i)=>`<button data-crit="${esc(c.code)}" data-v="${i}" class="${(mine[c.code]??0)===i?"on":""}" aria-pressed="${(mine[c.code]??0)===i}">${t}</button>`).join("")}</div></div>`).join("")}).join("");
+  el.querySelectorAll("[data-crit]").forEach(btn=>btn.onclick=()=>{const p2=store.get("btecProgress",{});(p2[n]=p2[n]||{})[btn.dataset.crit]=+btn.dataset.v;store.set("btecProgress",p2);progress(n)});
+}
+function lessonsPage(){
+  const ws=weekStart(today()),lw=new Date(ws);lw.setDate(lw.getDate()-7);
+  const all=sorted(),nxt=all.filter(l=>l.date&&pd(l.date)>=new Date(ws.getTime()+7*864e5)).slice(0,6);
+  return `${back}<h2>Lessons</h2>
+   <h3>This week</h3>${lessonList(all.filter(l=>inWeek(l,ws)),"No lessons added for this week yet.")}
+   <h3>Last week</h3>${lessonList(all.filter(l=>inWeek(l,lw)),"No lessons added for last week.")}
+   <h3>Next lessons</h3>${lessonList(nxt,"Next lessons will appear here once the scheme of work is added.")}
+   <h3>Missed a lesson?</h3><p class="lead">Pick the date you missed to see that week's lessons.</p>
+   <input class="search" type="date" id="missed" value="${ymd(today())}" aria-label="Date you missed"><div id="missedOut"></div>`;
+}
+function asgCard(a){
+  const u=unit(a.unit);
+  return `<div class="card"><div class="row"><b>Unit ${esc(a.unit)}: ${esc(a.name)}</b>${u?.type==="PSA"?`<span class="badge psa">Pearson Set Assignment</span>`:""}</div>
+   <table class="stack"><thead><tr><th>Handed out</th><th>Deadline</th><th>Learning aims</th><th>Criteria</th></tr></thead>
+   <tbody><tr><td>${a.out?fmt(a.out):"Date to be added"}</td><td><b>${a.due?fmt(a.due):"Date to be added"}</b></td><td>${esc(a.aims)}</td><td>${esc(a.criteria)}</td></tr></tbody></table>${srcTag(a.src)}</div>`;
+}
+function assignmentsPage(){
+  const list=[...ASSIGNMENTS].sort((a,b)=>(a.due||"").localeCompare(b.due||""));
+  const psa=SHOW.map(unit).filter(u=>u&&u.type==="PSA");
+  return `${back}<h2>Assignments and deadlines</h2>${list.length?list.map(asgCard).join(""):`<div class="empty">No assignments added yet. Hand-out dates and deadlines will appear here.</div>`}
+   ${psa.length?`<h3>Pearson Set Assignment units</h3>${psa.map(u=>`<div class="card"><b>Unit ${u.n}: ${esc(u.title)}</b> <span class="badge psa">Pearson Set Assignment</span><br>${PSA_HOW}</div>`).join("")}`:""}`;
+}
+function specPage(){
+  return `${back}<h2>Specification</h2><p class="lead">${esc(CONFIG.course)} · ${esc(CONFIG.groups)}</p>
+   <div class="scroll"><table class="stack"><thead><tr><th>Unit</th><th>Title</th><th>Hours</th><th>Assessment</th><th>Notes</th></tr></thead><tbody>
+   ${UNITS.map(u=>`<tr><td><b>${u.n}</b></td><td>${SHOW.includes(u.n)?`<a href="#unit-${u.n}">${esc(u.title)}</a>`:esc(u.title)}</td><td>${u.glh}</td><td>${typeLabel(u)}</td><td>${esc(u.note)}</td></tr>`).join("")}
+   </tbody></table></div>
+   <div class="src" style="margin-top:10px">Source: unit list from the Pearson BTEC International Level 3 Business specification. Read the full specification on <a href="https://qualifications.pearson.com">Pearson's website</a>.</div>`;
+}
+function sowPage(){
+  const by=SHOW.map(n=>[n,sorted().filter(l=>l.unit==n)]).filter(([,ls])=>ls.length);
+  return `${back}<h2>Scheme of work</h2>${by.length?by.map(([n,ls])=>`<h3>Unit ${n}: ${esc(unit(n).title)}</h3>
+   <table class="stack"><thead><tr><th>Lesson</th><th>Topic</th><th>Aim</th><th>Date</th></tr></thead><tbody>
+   ${ls.map(l=>`<tr><td><b>Lesson ${esc(l.n)}</b></td><td>${esc(l.title)}</td><td>${esc(l.aim)}</td><td>${l.date?fmt(l.date):"Date to be added"}</td></tr>`).join("")}</tbody></table>`).join(""):`<div class="empty">The scheme of work will appear here as each unit is added.</div>`}`;
+}
+function revisionPage(){
+  const banks=SHOW.filter(n=>BUILT[n]?.keywords?.length);
+  return `${back}<h2>Revision tools</h2>
+   <h3>Command words</h3><div class="card"><dl class="cw">${COMMAND.map(([w,d])=>`<dt>${w}</dt><dd>${d}</dd>`).join("")}</dl>
+   <div class="src">Source: written by your teacher in plain English. Always check the exact wording in your assignment brief.</div></div>
+   <h3>Key word bank</h3>${banks.length?`<div class="row"><select class="btn" id="kwUnit">${banks.map(n=>`<option value="${n}">Unit ${n}: ${esc(unit(n).title)}</option>`).join("")}</select>
+   <button class="btn pri" id="kwTest">Test me</button></div><div id="kwList"></div>`:`<div class="empty">Key words will appear here as each unit is added.</div>`}`;
+}
+function kwRender(){const s=$("#kwUnit");if(!s)return;const b=BUILT[s.value];const t=$("#kwTest").dataset.on==="1";
+  $("#kwList").innerHTML=b.keywords.map(k=>`<div class="card kw${t?" hide":""}"><b>${esc(k.w)}</b><div class="def">${esc(k.d)}</div>${srcTag(k.src)}</div>`).join("");
+  $("#kwList").querySelectorAll(".kw.hide .def").forEach(d=>d.onclick=()=>d.closest(".kw").classList.remove("hide"));}
+
+/* ================= SEARCH ================= */
+function searchIndex(){
+  const items=[];
+  UNITS.filter(u=>SHOW.includes(u.n)).forEach(u=>items.push({t:`Unit ${u.n}: ${u.title}`,s:typeLabel(u),h:`#unit-${u.n}`}));
+  LESSONS.forEach(l=>items.push({t:`Unit ${l.unit} Lesson ${l.n}: ${l.title}`,s:l.homework||"",h:`#unit-${l.unit}`}));
+  ASSIGNMENTS.forEach(a=>items.push({t:`Unit ${a.unit}: ${a.name}`,s:`Deadline ${a.due?fmt(a.due):""}`,h:"#assignments"}));
+  Object.entries(BUILT).forEach(([n,b])=>{(b.keywords||[]).forEach(k=>items.push({t:k.w,s:`Unit ${n} key word: ${k.d}`,h:"#revision"}));(b.criteria||[]).forEach(c=>items.push({t:`${c.code} (Unit ${n})`,s:c.text,h:`#unit-${n}`}))});
+  COMMAND.forEach(([w,d])=>items.push({t:`Command word: ${w}`,s:d,h:"#revision"}));
+  [["Assignments and deadlines","#assignments"],["Specification","#spec"],["Scheme of work","#sow"],["Lessons","#lessons"],["Revision tools","#revision"]].forEach(([t,h])=>items.push({t,s:"",h}));
+  return items;
+}
+function doSearch(q){
+  const out=$("#results");q=q.trim().toLowerCase();
+  $("#tiles").style.display=q?"none":"";
+  if(!q){out.innerHTML="";return}
+  const hits=searchIndex().filter(i=>(i.t+" "+i.s).toLowerCase().includes(q)).slice(0,30);
+  out.innerHTML=hits.length?hits.map(i=>`<a class="card" style="display:block;text-decoration:none" href="${i.h}"><b>${esc(i.t)}</b>${i.s?`<div class="src">${esc(i.s)}</div>`:""}</a>`).join(""):`<div class="empty">Nothing found for “${esc(q)}”.</div>`;
+}
+
+/* ================= VIEWER ================= */
+const viewer=$("#viewer"),track=$("#track");
+async function openViewer(path,title){
+  $("#vTitle").textContent=title;track.innerHTML=`<figure><p>Loading…</p></figure>`;viewer.classList.add("open");
+  try{const r=await fetch(path,{cache:"no-cache"});if(!r.ok)throw 0;const j=await r.json();
+    track.innerHTML="";(j.pages||[]).forEach((src,i)=>{const f=document.createElement("figure");const im=document.createElement("img");im.src=src;im.alt=`Page ${i+1}`;f.append(im);track.append(f)});
+    if(j.src)$("#vTitle").textContent=`${title} · ${j.src}`;vCount();
+  }catch(e){track.innerHTML=`<figure><p>Sorry, this file could not be opened.</p></figure>`}
+}
+const vIdx=()=>Math.round(track.scrollLeft/track.clientWidth);
+const vCount=()=>{const n=track.children.length;$("#vcount").textContent=n?`${vIdx()+1} / ${n}`:""};
+const vGo=d=>{const k=track.children[Math.max(0,Math.min(track.children.length-1,vIdx()+d))];k&&k.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"})};
+track.addEventListener("scroll",vCount,{passive:true});
+$("#vPrev").onclick=()=>vGo(-1);$("#vNext").onclick=()=>vGo(1);
+$("#vClose").onclick=()=>viewer.classList.remove("open");
+$("#vPrint").onclick=()=>{try{window.print()}catch(e){}};
+document.addEventListener("keydown",e=>{if(!viewer.classList.contains("open"))return;if(e.key==="ArrowLeft")vGo(-1);if(e.key==="ArrowRight")vGo(1);if(e.key==="Escape")viewer.classList.remove("open")});
+
+/* ================= ROUTER ================= */
+function route(){
+  const h=location.hash.slice(1)||"home",app=$("#app");let m;viewer.classList.remove("open");
+  if(h==="home")app.innerHTML=home();
+  else if(m=h.match(/^unit-(\d+)$/))app.innerHTML=unitPage(+m[1]);
+  else if(h==="lessons")app.innerHTML=lessonsPage();
+  else if(h==="assignments")app.innerHTML=assignmentsPage();
+  else if(h==="spec")app.innerHTML=specPage();
+  else if(h==="sow")app.innerHTML=sowPage();
+  else if(h==="revision")app.innerHTML=revisionPage();
+  else app.innerHTML=home();
+  if(m)progress(+m[1]);
+  const q=$("#q");if(q)q.oninput=()=>doSearch(q.value);
+  const md=$("#missed");if(md){const show=()=>{if(!md.value)return;const ws=weekStart(pd(md.value));$("#missedOut").innerHTML=lessonList(sorted().filter(l=>inWeek(l,ws)),"No lessons found for that week.")};md.onchange=show;show()}
+  const kt=$("#kwTest");if(kt){kt.onclick=()=>{kt.dataset.on=kt.dataset.on==="1"?"0":"1";kt.textContent=kt.dataset.on==="1"?"Show definitions":"Test me";kwRender()};$("#kwUnit").onchange=kwRender;kwRender()}
+  app.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>openViewer(b.dataset.view,b.dataset.title));
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+strip();route();
+
+/* App install: service worker (works on GitHub Pages; ignored where not allowed) */
+if("serviceWorker" in navigator){try{navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>
